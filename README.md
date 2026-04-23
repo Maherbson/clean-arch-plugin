@@ -1,81 +1,31 @@
-# Android Clean Arch Generator — Plugin
+# Android Clean Arch Generator
 
-Plugin para Android Studio que gera boilerplate de Clean Architecture com Koin e Jetpack Compose.
+Generates Android Clean Architecture boilerplate with a single action.
 
-## Como usar
+<a href="https://plugins.jetbrains.com/plugin/31424">
+  <img src="https://plugins.jetbrains.com/assets/images/marketplace/get.svg" 
+       alt="Get from Marketplace">
+</a>
 
-1. Clique com botão direito em qualquer pasta do projeto
-2. Vá em **New → Clean Arch Feature...**
-3. Digite o nome da feature (ex: `Login`, `Home`, `UserProfile`)
-4. Escolha o modo de geração:
-   - **Presentation only** → ViewModel + UiState + Screen
-   - **Full Clean Arch** → + UseCase + Repository (interface + impl) + Koin Module
-5. Clique OK
+## What it generates
 
----
+- `ViewModel` + `UiState` + `Compose Screen`
+- `UseCase` + `Repository` interface + `RepositoryImpl`
+- `Koin Module` ready to use
 
-## Estrutura gerada (Full Clean Arch)
+## How to use
 
-```
-SuaPasta/
-├── presentation/
-│   ├── LoginViewModel.kt
-│   ├── LoginUiState.kt
-│   └── LoginScreen.kt
-├── domain/
-│   ├── usecase/
-│   │   └── LoginUseCase.kt
-│   └── repository/
-│       └── LoginRepository.kt       ← interface
-├── data/
-│   └── repository/
-│       └── LoginRepositoryImpl.kt   ← implementação
-└── di/
-    └── LoginModule.kt               ← módulo Koin
-```
+1. Right-click on any package folder
+2. Select **New → Clean Arch Feature...**
+3. Enter the feature name (ex: `Login`, `Home`)
+4. Choose generation mode and click OK
 
----
+## Requirements
 
-## Como rodar localmente
+- Android Studio Koala or newer
+- Kotlin + Jetpack Compose
+- Koin
 
-### Pré-requisitos
-- IntelliJ IDEA Community (não Android Studio)
-- JDK 17+
-- Android Studio instalado na máquina (o Gradle vai achar automaticamente)
+## Issues
 
-### Rodando
-```bash
-./gradlew runIde
-```
-
-Isso abre uma instância sandbox do Android Studio com o plugin instalado.
-
-### Buildando o .zip para distribuição
-```bash
-./gradlew buildPlugin
-```
-
-O arquivo ficará em `build/distributions/`.
-
----
-
-## Publicando no JetBrains Marketplace
-
-1. Crie uma conta em https://plugins.jetbrains.com
-2. Configure as variáveis de ambiente:
-   ```
-   PUBLISH_TOKEN=seu_token_aqui
-   ```
-3. Execute:
-   ```bash
-   ./gradlew publishPlugin
-   ```
-
----
-
-## Stack gerada pelo plugin
-
-- **Kotlin** + **Jetpack Compose**
-- **Koin** para injeção de dependências
-- **ViewModel** + **StateFlow** + **UiState**
-- **Clean Architecture** por camadas (data / domain / presentation)
+Found a bug? [Open an issue](https://github.com/Maherbson/clean-arch-plugin/issues)
