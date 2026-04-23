@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>com.cleanarchplugin.android-clean-arch-generator</id>
+    <name>Android Clean Arch Generator</name>
+    <vendor email="seu@email.com" url="https://seusite.com">Seu Nome</vendor>
+
+    <description><![CDATA[
+        Generates Android Clean Architecture boilerplate with a single action.<br/>
+        <b>Features:</b>
+        <ul>
+            <li>Generates ViewModel, UiState and Compose Screen</li>
+            <li>Full Clean Arch: UseCase, Repository interface + Impl, Koin Module</li>
+        </ul>
+        Supports Kotlin, Jetpack Compose and Koin.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.kotlin</depends>
+    <depends>org.jetbrains.android</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+    </extensions>
+
+    <actions>
+        <action
+            id="CleanArchGenerator.Generate"
+            class="com.cleanarchplugin.actions.GenerateCleanArchAction"
+            text="Clean Arch Feature..."
+            description="Generates Android Clean Architecture feature boilerplate">
+            <add-to-group group-id="NewGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
